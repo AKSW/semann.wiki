@@ -1,6 +1,6 @@
 The following libraries were used in the implementation organised by milestones.
 
-# Rangy API
+## Rangy API
 A cross-browser JavaScript range, selection and highlighting library that the project uses for the following tasks:
 * highlighting annotations
 * text fragment identification
@@ -16,3 +16,11 @@ Project path: `/libs`
 |rangy-core.js | The following modules are dependent on this.|
 | [rangy-serializer.js](https://code.google.com/p/rangy/wiki/SerializerModule) | Serializes and deserializes text fragment ranges and selections. Serialised formats of text selections can then be uploaded to a triple store and retrieved for later display. |
 | [rangy-cssclassapplier.js](https://code.google.com/p/rangy/wiki/CSSClassApplierModule) | This module adds and removes CSS classes on all text nodes within a Range or Selection. The project uses this for applying CSS span classes to annotations for highlighting purposes. |
+
+## Typeahead
+Library for implementing autocomplete search functionality. The project uses this for offering auto-complete suggestions for properties and objects in the UI.
+![typeahead](https://cloud.githubusercontent.com/assets/5968369/2596419/138ecc0e-baa7-11e3-9feb-9fef0a04f18b.png)
+
+### Milestone 1
+Version: [0.9.3](https://github.com/twitter/typeahead.js/blob/master/CHANGELOG.md#093-june-24-2013) <br/>
+Project path: `/libs`
