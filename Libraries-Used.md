@@ -1,7 +1,7 @@
 The following libraries were used in the implementation organised by milestones.
 * [Rangy API](#rangy-api)
 * [Typeahead](#typeahead)
-* [PDF.js](#pdf.js)
+* [PDF.js](#pdfjs)
 * [Bootstrap](#bootstrap)
 * [JQuery](#jquery)
 
