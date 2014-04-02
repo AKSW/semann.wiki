@@ -34,3 +34,19 @@ Javascript platform for parsing and rendering PDFs. Viewer Example is used as a 
 ### Milestone 1
 Version: ? <br/>
 Project path: `/libs`
+
+## Bootstrap
+Powerful framework for intuitive UI development. The project uses them for buttons, input fields etc UI components. Requires [JQuery](#jquery).
+
+![bootstrap](https://cloud.githubusercontent.com/assets/5968369/2597056/b0db41a2-baae-11e3-8602-9b9d8ed2ec60.png)
+
+### Milestone 1
+Version: [3.0.0](http://getbootstrap.com/) <br/>
+Project path: `/libs`
+
+## JQuery
+DOM manipulation, event handling and ajax javascript library. Required by [bootstrap](#bootstrap). The project uses this mostly for requesting triples via ajax and for its other convenience methods.
+
+### Milestone 1
+Version: [2.0.3](http://jquery.com/) <br/>
+Project path: `/libs`
