@@ -19,8 +19,18 @@ Project path: `/libs`
 
 ## Typeahead
 Library for implementing autocomplete search functionality. The project uses this for offering auto-complete suggestions for properties and objects in the UI.
+
 ![typeahead](https://cloud.githubusercontent.com/assets/5968369/2596419/138ecc0e-baa7-11e3-9feb-9fef0a04f18b.png)
 
 ### Milestone 1
 Version: [0.9.3](https://github.com/twitter/typeahead.js/blob/master/CHANGELOG.md#093-june-24-2013) <br/>
+Project path: `/libs`
+
+## PDF.js
+Javascript platform for parsing and rendering PDFs. Viewer Example is used as a base for the project. The project uses this for PDF file rendering in the browser.
+
+![pdf.js](https://cloud.githubusercontent.com/assets/5968369/2596739/dc4c28a0-baaa-11e3-8818-59dac22affd2.png)
+
+### Milestone 1
+Version: ? <br/>
 Project path: `/libs`
