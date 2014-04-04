@@ -12,7 +12,7 @@ A cross-browser JavaScript range, selection and highlighting library that the pr
 
 ![highlight](https://cloud.githubusercontent.com/assets/5968369/2595346/b023ee18-ba99-11e3-92a5-f726ec26a80f.png) 
 
-**Milestone 1**<br/>
+**[v1.0](https://github.com/AKSW/semann/releases/tag/v1.0)**<br/>
 Version: [1.3alpha.804](https://code.google.com/p/rangy/downloads/detail?name=rangy-1.3alpha.804.zip) <br/>
 Project path: `/libs`
 
@@ -27,7 +27,7 @@ Library for implementing autocomplete search functionality. The project uses thi
 
 ![typeahead](https://cloud.githubusercontent.com/assets/5968369/2596419/138ecc0e-baa7-11e3-9feb-9fef0a04f18b.png)
 
-**Milestone 1**<br/>
+**[v1.0](https://github.com/AKSW/semann/releases/tag/v1.0)**<br/>
 Version: [0.9.3](https://github.com/twitter/typeahead.js/blob/master/CHANGELOG.md#093-june-24-2013) <br/>
 Project path: `/libs`
 
@@ -36,7 +36,7 @@ Javascript platform for parsing and rendering PDFs. Viewer Example is used as a 
 
 ![pdf.js](https://cloud.githubusercontent.com/assets/5968369/2596739/dc4c28a0-baaa-11e3-8818-59dac22affd2.png)
 
-**Milestone 1**<br/>
+**[v1.0](https://github.com/AKSW/semann/releases/tag/v1.0)**<br/>
 Version: [unknown?](http://mozilla.github.io/pdf.js/) <br/>
 Project path: `/libs`
 
@@ -45,13 +45,13 @@ Powerful framework for intuitive UI development. The project uses them for butto
 
 ![bootstrap](https://cloud.githubusercontent.com/assets/5968369/2597056/b0db41a2-baae-11e3-8602-9b9d8ed2ec60.png)
 
-**Milestone 1**<br/>
+**[v1.0](https://github.com/AKSW/semann/releases/tag/v1.0)**<br/>
 Version: [3.0.0](http://getbootstrap.com/) <br/>
 Project path: `/libs`
 
 ## JQuery
 DOM manipulation, event handling and ajax javascript library. Required by [bootstrap](#bootstrap). The project uses this mostly for requesting triples via ajax and for its other convenience methods.
 
-**Milestone 1**<br/>
+**[v1.0](https://github.com/AKSW/semann/releases/tag/v1.0)**<br/>
 Version: [2.0.3](http://jquery.com/) <br/>
 Project path: `/libs`
