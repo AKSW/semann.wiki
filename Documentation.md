@@ -31,7 +31,7 @@ The current functionality of this is still in early stages. Pressing "Find Simil
 This is an early prototype and you might still run into issues. We ask you to please register them as [new issues](https://github.com/AKSW/semann/issues?labels=&milestone=&page=1&state=open) so they can get solved. Include a detailed description of the behaviour and if possible add the logs from the console window (F12).
 
 ## Installation Guide
-[Download the tool](https://github.com/AKSW/semann) to your local machine. Continue with the installation of the database...
+[Download the tool](https://github.com/AKSW/semann/releases/latest) to your local machine. Continue with the installation of the database...
 
 **Windows**
 
@@ -56,4 +56,4 @@ Try to isolate the problem:
 * To check if you managed to successfully load any information into the database, you can run the following query in SPARQL editor [http://localhost:8890/sparql](http://localhost:8890/sparql): SELECT * FROM <scientificAnnotation> WHERE { ?s ?p ?o }
 
 ## Changelog
-[v1.0](https://github.com/AKSW/semann/issues?milestone=1&page=1&state=closed) - 04.2014, current milestone
+[v1.0](https://github.com/AKSW/semann/releases/tag/v1.0) - 04.2014, current milestone
