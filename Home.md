@@ -1,4 +1,6 @@
 ### Semantic Annotation Tool for PDF documents
+This is a concept tool to demonstrate how semantic annotation of PDF files could work via crowsourcing effort. These annotations could form the basis for an intelligent search of similar PDF files.
+
 ![highlights](https://cloud.githubusercontent.com/assets/5968369/2618930/2ca19532-bc28-11e3-9ae8-0a7ee14560f3.gif)
 
 * [Documentation](https://github.com/AKSW/semann/wiki/Documentation)
