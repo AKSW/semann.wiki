@@ -1,3 +1,11 @@
-<iframe width="560" height="315" src="//www.youtube.com/embed/TzkwgSuAEGc" frameborder="0" allowfullscreen></iframe>
+### Semantic Annotation Tool for PDF documents
+![highlights](https://cloud.githubusercontent.com/assets/5968369/2618930/2ca19532-bc28-11e3-9ae8-0a7ee14560f3.gif)
 
-[![Demo of the tool](http://img.youtube.com/vi/TzkwgSuAEGc/3.jpg)](http://www.youtube.com/watch?v=TzkwgSuAEGc)
+* [Documentation](https://github.com/AKSW/semann/wiki/Documentation)
+* [Libraries used](https://github.com/AKSW/semann/wiki/Libraries-Used)
+
+**Demo videos:**
+
+|How annotations work|How similar papers work|
+|---------|---------|
+|[![Demo of the tool](http://img.youtube.com/vi/TzkwgSuAEGc/1.jpg)](http://www.youtube.com/watch?v=TzkwgSuAEGc)|[![Demo of the tool](http://img.youtube.com/vi/dOdSOHXSjT8/1.jpg)](http://www.youtube.com/watch?v=dOdSOHXSjT8)|
