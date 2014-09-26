@@ -4,6 +4,7 @@ The following libraries were used in the implementation organised by milestones.
 * [PDF.js](#pdfjs)
 * [Bootstrap](#bootstrap)
 * [JQuery](#jquery)
+* [DBpedia Lookup](#dbpedia-lookup-api)
 
 ## Rangy API
 A cross-browser JavaScript range, selection and highlighting library that the project uses for the following tasks:
@@ -49,9 +50,25 @@ Powerful framework for intuitive UI development. The project uses them for butto
 Version: [3.0.0](http://getbootstrap.com/) <br/>
 Project path: `/libs`
 
+**[v2.0](https://github.com/AKSW/semann/releases/tag/v2.0)**<br/>
+Version: [3.2.0](http://getbootstrap.com/) <br/>
+Project path: `/libs`
+
 ## JQuery
 DOM manipulation, event handling and ajax javascript library. Required by [bootstrap](#bootstrap). The project uses this mostly for requesting triples via ajax and for its other convenience methods.
 
 **[v1.0](https://github.com/AKSW/semann/releases/tag/v1.0)**<br/>
 Version: [2.0.3](http://jquery.com/) <br/>
 Project path: `/libs`
+
+**[v2.0](https://github.com/AKSW/semann/releases/tag/v2.0)**<br/>
+Version: [2.1.1](http://jquery.com/) <br/>
+Project path: `/libs`
+
+## DBpedia Lookup API
+A web service that can be used to look up DBpedia URIs by related keywords.  (for example the resource http://dbpedia.org/resource/United_States can be looked up by the string "USA"). The project uses the [Keyword Search API](https://github.com/dbpedia/lookup) via ajax in order to give more meaning to user defined triples.
+
+![DBpedia Lookup API](https://cloud.githubusercontent.com/assets/5968369/4425843/d0b86e8e-45ad-11e4-84dd-04f10e0548f3.png)
+
+**[v2.0](https://github.com/AKSW/semann/releases/tag/v2.0)**<br/>
+HTTP request path: http://lookup.dbpedia.org/api/search/KeywordSearch
