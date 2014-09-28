@@ -4,6 +4,9 @@
     * [Find similar publications](#find-similar-publications)
     * [In case of issues](#in-case-of-issues)
 * [Installation Guide](#installation-guide)
+    * [Install Openlink Virtuoso](install-openlink-virtuoso)
+        * [Still having problems?](still-having-problems)
+    * [Import ontologies](#import-ontologies)
 * [Changelog](#changelog)
 
 ## Tutorial
@@ -31,7 +34,8 @@ The current functionality of this is still in early stages. Pressing "Find Simil
 This is an early prototype and you might still run into issues. We ask you to please register them as [new issues](https://github.com/AKSW/semann/issues?labels=&milestone=&page=1&state=open) so they can get solved. Include a detailed description of the behaviour and if possible add the logs from the console window (F12).
 
 ## Installation Guide
-[Download the tool](https://github.com/AKSW/semann/releases/latest) to your local machine. Continue with the installation of the database...
+### Install Openlink Virtuoso
+[Download the tool](https://github.com/AKSW/semann/releases/latest) to your local machine. Continue with the installation of the database.
 
 **Windows**
 
@@ -57,7 +61,7 @@ The following incomplete guide, which is roughly based on the [Linux From Scratc
 7. Run `bin/virtuoso-t +foreground +configfile var/lib/virtuoso/db/virtuoso.ini`.  This starts Virtuoso in foreground, which allows you to see any debug output, and to stop it by simply pressing Ctrl+C.
 8. Continue by opening [http://localhost:8890/conductor](http://localhost:8890/conductor) and following steps 5, 6 and 7 of the instructions given above.
 
-###Still having problems?
+####Still having problems?
 **Windows**
 
 Try to isolate the problem:
@@ -67,6 +71,27 @@ Try to isolate the problem:
 * If the above point seemed fine then there might be an issue in the communication between the tool and the SPARQL editor. You might need to check some variables in the Semann tool.
     * Make sure SERVER_ADDRESS variable in sparql.js is set to your local SPARQL query editor address, the default should be [http://localhost:8890/sparql](http://localhost:8890/sparql). If needed you can change the default graph name "scientificAnnotation" in scientificAnnotation.js.
 * To check if you managed to successfully load any information into the database, you can run the following query in SPARQL editor [http://localhost:8890/sparql](http://localhost:8890/sparql): SELECT * FROM <scientificAnnotation> WHERE { ?s ?p ?o }
+
+### Import ontologies
+The below is optional for the functioning of the tool, however if you are interested in observing the semantic capabilities of the tool, you should not skip this step.
+* Create a `tmp` folder under your Virtuoso home folder, eg in Windows: C:\Program Files\virtuoso-opensource\tmp
+* Add the following line to "virtuoso.ini" file: `DirsAllowed = ., ../vad, ../tmp`. After editing this file, you need to restart Virtuoso:
+    * in Windows: open Windows Services > "OpenLink Virtuoso Server", right click > "Stop" and then "Start".
+* Download the following DBpedia datasets and uncompress them to the above mentioned `tmp` folder: [mapping-based properties](http://downloads.dbpedia.org/3.9/en/mappingbased_properties_en.nt.bz2), [DBpedia ontology](http://downloads.dbpedia.org/3.9/dbpedia_3.9.owl.bz2)
+* Save [bulk load script](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtBulkRDFLoaderScript#Bulk Loader Procedure and Sub-procedures creation SQL script) into your Virtuoso home folder and name it  `rdfloader.sql`. 
+    * In Windows, run from command line:
+        * `cd %VIRTUOSO_HOME%/bin`
+        * `isql 1111 dba dba`
+        * `SQL> LOAD rdfloader.sql;`
+        * Ignore this warning: Warning 01V01: [OpenLink][Virtuoso ODBC Driver][Virtuoso Server]QW004: Incompatible types VARCHAR (182) and INTEGER (189) in = for gr and <constant> in lines 325-348 of load rdfloader.sql
+* Load the ontologies into the database graph http://dbpedia.org:
+        * on command line: `SQL> ld_dir ('../tmp', '*.*', 'http://dbpedia.org');`
+* Create a file named `global.graph` in the `tmp` folder, with its entire content being the URI of the desired target graph, i.e., `http://dbpedia.org`
+* Initiate the import: `SQL> rdf_loader_run ();` This may take some time, depending on the size of the data sets.
+    * To check whether it is finished, see the Virtuoso log for the lines: `10:21:50 PL LOG: Loader started
+10:21:50 PL LOG: No more files to load. Loader has finished`
+* Run a checkpoint to commit all transactions to the database: `SQL> checkpoint;`
+* You can run a query to verify whether the import was successful, it should return a number higher than 0: `SQL> sparql select count(*) from <http://dbpedia.org> where {?s ?p ?o};`
 
 ## Changelog
 [v1.0](https://github.com/AKSW/semann/releases/tag/v1.0) - 04.2014, current milestone
