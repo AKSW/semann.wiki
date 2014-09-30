@@ -35,7 +35,7 @@ This is an early prototype and you might still run into issues. We ask you to pl
 
 ## Installation Guide
 ### Install Openlink Virtuoso
-[Download the tool](https://github.com/AKSW/semann/releases/latest) to your local machine. Continue with the installation of the database.
+[Download the tool](https://github.com/AKSW/semann/releases/latest) to your local machine. Continue with the installation of the database. The below instructions are based on [version 7.1.0](http://sourceforge.net/projects/virtuoso/files/virtuoso/7.1.0/).
 
 **Windows**
 
