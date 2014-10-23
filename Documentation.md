@@ -95,14 +95,14 @@ The below is optional for the functioning of the tool, however if you are intere
 * You can run a query to verify whether the import was successful, it should return a number higher than 0: `SQL> sparql select count(*) from <http://dbpedia.org> where {?s ?p ?o};`
 
 ### Install a web server
-(This step can be skipped if it is not important for you that you cannot open similar publications links)
+(This step can be skipped if it is not important for you that you cannot open similar publications links).
 The below installs the popular lightweight [nginx](http://nginx.org/) web server:
 * Download the latest [mainline version distribution](http://nginx.org/en/download.html) and unpack it to a location of your choice (e.g. in the root directory, i.e. C:\ in Windows).
 * Edit the configuration file in `./conf/nginx.conf`.
     * Change the port number to something that is not in use already, e.g. `listen       8180;` - default port 80 is often in use by other programs and causes the nginx to give an error.
     * Set the root to point to the location of this tool on your system: `root   C:/Users/JohnDoe/Documents/GitHub/semann;`
 * Start the engine from command line from the unpacked directory of nginx: `start nginx`
-* The tool should now be accessible under (http://localhost:8180/)
+* The tool should now be accessible under http://localhost:8180/
 * If you are still experiencing problems, please check the installation instructions:
     * [Windows instructions](http://nginx.org/en/docs/windows.html)
     * For [other operating systems](http://nginx.org/en/docs/install.html)
