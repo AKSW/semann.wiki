@@ -78,7 +78,7 @@ The below is optional for the functioning of the tool, however if you are intere
 * Create a `tmp` folder under your Virtuoso home folder, eg in Windows: C:\Program Files\virtuoso-opensource\tmp
 * Add the following line to "virtuoso.ini" file: `DirsAllowed = ., ../vad, ../tmp`. After editing this file, you need to restart Virtuoso:
     * in Windows: open Windows Services > "OpenLink Virtuoso Server", right click > "Stop" and then "Start".
-* Download the following DBpedia datasets and uncompress them to the above mentioned `tmp` folder: [mapping-based properties](http://downloads.dbpedia.org/3.9/en/mappingbased_properties_en.nt.bz2), [DBpedia ontology](http://downloads.dbpedia.org/3.9/dbpedia_3.9.owl.bz2)
+* Download the following DBpedia datasets and uncompress them to the above mentioned `tmp` folder: [mapping-based properties](http://downloads.dbpedia.org/3.9/en/mappingbased_properties_en.nt.bz2), [DBpedia ontology](http://downloads.dbpedia.org/3.9/dbpedia_3.9.owl.bz2), [Categories (SKOS)](http://downloads.dbpedia.org/3.9/en/skos_categories_en.ttl.bz2), [Article Categories](http://downloads.dbpedia.org/3.9/en/article_categories_en.ttl.bz2)
 * Save [bulk load script](http://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtBulkRDFLoaderScript#Bulk Loader Procedure and Sub-procedures creation SQL script) into your Virtuoso home folder and name it  `rdfloader.sql`. 
     * In Windows, run from command line:
         * `cd %VIRTUOSO_HOME%/bin`
