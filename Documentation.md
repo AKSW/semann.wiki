@@ -47,7 +47,7 @@ This is an early prototype and you might still run into issues. We ask you to pl
 5. Open [http://localhost:8890/conductor](http://localhost:8890/conductor) administration tool in your browser. login/psswd: dba/dba
 6. Add write access from the administration tool for the SPARQL editor when you are logged in: System Admin > User Accounts > SPARQL edit > add role: SPARQL_UPDATE. This allows the Semann tool to insert data to the database.
 7. Add your account (with what you log in: eg "dba") to the role : SPARQL_UPDATE under the tab "roles" in the administration tool.
-8. Go to [http://localhost:8890/sparql](http://localhost:8890/sparql) > GRANT EXECUTE ON DB.DBA.L_O_LOOK TO "SPARQL" > press "Run Query" button. This step is necessary to avoid the error "No permission to execute dpipe DB.DBA.L_O_LOOK" ([bug](https://www.mail-archive.com/virtuoso-users@lists.sourceforge.net/msg06123.html) for WIN edition)
+8. Open command prompt > `cd %VIRTUOSO_HOME%/bin` > `isql 1111 dba dba` > `GRANT EXECUTE ON DB.DBA.L_O_LOOK TO "SPARQL";`. This step is necessary to avoid the error "No permission to execute dpipe DB.DBA.L_O_LOOK" ([bug](https://www.mail-archive.com/virtuoso-users@lists.sourceforge.net/msg06123.html) for WIN edition)
 
 **Linux**
 
@@ -70,8 +70,8 @@ Try to isolate the problem:
     * If the link does not open then it might be because your Windows Service is down. Start it manually: go to Start > "Services" > look for "Openlink Virtuoso Server [instance name]". If the service is not in "Started" status, then right-click start. if the service starts and then immediately stops (with an error message), then delete %VIRTUOSO_HOME%\database\virtuoso.lck file and create a new windows service instance as per installation instructions. It should now start successfully.
     * If the link opens without problems, run the default query. Does it return results?
 * If the above point seemed fine then there might be an issue in the communication between the tool and the SPARQL editor. You might need to check some variables in the Semann tool.
-    * Make sure SERVER_ADDRESS variable in sparql.js is set to your local SPARQL query editor address, the default should be [http://localhost:8890/sparql](http://localhost:8890/sparql). If needed you can change the default graph name "scientificAnnotation" in scientificAnnotation.js.
-* To check if you managed to successfully load any information into the database, you can run the following query in SPARQL editor [http://localhost:8890/sparql](http://localhost:8890/sparql): SELECT * FROM <scientificAnnotation> WHERE { ?s ?p ?o }
+    * Make sure SERVER_ADDRESS variable in sparql.js is set to your local SPARQL query editor address, the default should be [http://localhost:8890/sparql](http://localhost:8890/sparql). If needed you can change the default graph name "http://eis.iai.uni-bonn.de/semann/graph" in scientificAnnotation.js.
+* To check if you managed to successfully load any information into the database, you can run the following query in SPARQL editor [http://localhost:8890/sparql](http://localhost:8890/sparql): `SELECT * FROM <http://eis.iai.uni-bonn.de/semann/graph> WHERE { ?s ?p ?o }`
 
 ### Import ontologies
 The below is optional for the functioning of the tool, however if you are interested in observing the semantic capabilities of the tool, you should not skip this step.
