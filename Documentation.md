@@ -4,8 +4,8 @@
     * [Find similar publications](#find-similar-publications)
     * [In case of issues](#in-case-of-issues)
 * [Installation Guide](#installation-guide)
-    * [Install Openlink Virtuoso](install-openlink-virtuoso)
-        * [Still having problems?](still-having-problems)
+    * [Install Openlink Virtuoso](#install-openlink-virtuoso)
+        * [Still having problems?](#still-having-problems)
     * [Import ontologies](#import-ontologies)
     * [Install a web server](#install-a-web-server)
 * [Changelog](#changelog)
@@ -85,14 +85,21 @@ The below is optional for the functioning of the tool, however if you are intere
         * `isql 1111 dba dba`
         * `SQL> LOAD rdfloader.sql;`
         * Ignore this warning: Warning 01V01: [OpenLink][Virtuoso ODBC Driver][Virtuoso Server]QW004: Incompatible types VARCHAR (182) and INTEGER (189) in = for gr and <constant> in lines 325-348 of load rdfloader.sql
-* Load the ontologies into the database graph http://dbpedia.org:
-        * on command line: `SQL> ld_dir ('../tmp', '*.*', 'http://dbpedia.org');`
 * Create a file named `global.graph` in the `tmp` folder, with its entire content being the URI of the desired target graph, i.e., `http://dbpedia.org`
+* Load the ontologies into the database graph http://dbpedia.org:
+    * on command line: `SQL> ld_dir ('../tmp', '*.*', 'http://dbpedia.org');`
 * Initiate the import: `SQL> rdf_loader_run ();` This may take some time, depending on the size of the data sets.
     * To check whether it is finished, see the Virtuoso log for the lines: `10:21:50 PL LOG: Loader started
 10:21:50 PL LOG: No more files to load. Loader has finished`
-* Run a checkpoint to commit all transactions to the database: `SQL> checkpoint;`
 * You can run a query to verify whether the import was successful, it should return a number higher than 0: `SQL> sparql select count(*) from <http://dbpedia.org> where {?s ?p ?o};`
+* Import SemAnn ontologies:
+    * Save the following files to the above mentioned `tmp` folder: [SemAnn Discourse Elements Ontology](https://github.com/AKSW/semann/blob/mergebranch/ontologies/semann.0.2.sdeo.ttl), [SemAnn Annotation Ontology](https://github.com/AKSW/semann/blob/mergebranch/ontologies/semann.0.2.owl.ttl). Also, their respective graph files: [semann.0.2.sdeo.ttl.graph](https://github.com/AKSW/semann/blob/mergebranch/ontologies/semann.0.2.sdeo.ttl.graph), [semann.0.2.owl.ttl.graph](https://github.com/AKSW/semann/blob/mergebranch/ontologies/semann.0.2.owl.ttl.graph)
+    * Load the ontologies into their respective database graphs:
+        * on command line: `SQL> ld_dir ('../tmp', 'semann.0.2.sdeo.ttl', 'http://eis.iai.uni-bonn.de/semann/0.2/sdeo');`
+        * on command line: `SQL> ld_dir ('../tmp', 'semann.0.2.owl.ttl', 'http://eis.iai.uni-bonn.de/semann/0.2/owl');`
+    * Initiate the import: `SQL> rdf_loader_run ();`
+        * You can run a query to verify whether the import was successful, it should return a number higher than 0: `SQL> sparql select count(*) from <http://eis.iai.uni-bonn.de/semann/0.2/owl> where {?s ?p ?o};` and `SQL> sparql select count(*) from <http://eis.iai.uni-bonn.de/semann/0.2/sdeo> where {?s ?p ?o};`
+* Run a checkpoint to commit all transactions to the database: `SQL> checkpoint;`
 
 ### Install a web server
 (This step can be skipped if it is not important for you that you cannot open similar publications links).
