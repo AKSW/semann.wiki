@@ -27,9 +27,13 @@ You can fetch existing annotations for the open file by pressing on the "Fetch a
 ![fetch](https://cloud.githubusercontent.com/assets/5968369/2618930/2ca19532-bc28-11e3-9ae8-0a7ee14560f3.gif)
 
 ###Find similar publications
-The current functionality of this is still in early stages. Pressing "Find Similar" button returns results if there exist annotations for other files in the database that are associated to matching objects in the open file. To check which objects there are for the current file, press the "Fetch annotations" link and see the values in the last column. Returned results are ordered in descending order of importance. That means that files with a higher count of matching objects are displayed at the top of the list.
+Pressing "Find Similar" button returns results if there exist annotations for other files in the database that are associated to matching annotation in the open file. Returned results are not ordered or filtered currently. Each returned suggestion comes with a list of explanations as to why the match was made.  If a match is found in the same structural context (SemAnn Discourse Elements Ontology), then that  is  emphasised  with  a  corresponding  label  next  to  the  specific  explanation.
+Similar  papers  are  found  in  the following way: 
+1.  Finds all papers where the annotations of the currently open paper match annotations of the same type in other papers. Currently limited to annotations of type DBpedia resources only.
+2.  Finds all papers where the currently open paper and some other paper share annotations that point to the same DBpedia subject category. 
+3.  Checks  whether  any  of  the  found  papers  have  their  annotations  in  the  same  structural context as the currently open paper.
 
-![similar](https://cloud.githubusercontent.com/assets/5968369/2618920/22ebd35e-bc28-11e3-86e4-1f07e281fea2.gif)
+![similar](https://cloud.githubusercontent.com/assets/5968369/5896327/69218bc6-a533-11e4-9c20-5ee7d3f3e360.gif)
 
 ###In case of issues
 This is an early prototype and you might still run into issues. We ask you to please register them as [new issues](https://github.com/AKSW/semann/issues?labels=&milestone=&page=1&state=open) so they can get solved. Include a detailed description of the behaviour and if possible add the logs from the console window (F12).
